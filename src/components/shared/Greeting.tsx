@@ -8,10 +8,6 @@ const Greeting = (): React.ReactElement => {
     url: `${routes.projects.path}/`,
   };
 
-  const blogLink: Link = {
-    url: `${routes.blog.path}/`,
-  };
-
   const publicationsLink: Link = {
     url: `${routes.publications.path}/`,
   };
@@ -28,22 +24,17 @@ const Greeting = (): React.ReactElement => {
     </span>
   );
 
-  const blogLinkElement = (
-    <span className="inline-block">
-      <HyperLink link={blogLink} className="underline underline-offset-2">blog</HyperLink>
-    </span>
-  );
-
   return (
     <p className="font-light">
-      Hi! I&apos;m Claudia, a researcher specializing in Human Centered AI and Human Computer Interaction. My
-      work examines how AI systems interact with human behavior, culture, and how these technologies perform in real world environments.
-      I apply methods from human computer interaction and computational social science to study large
-      language model behavior through empirical evaluation, behavioral testing, and constraint design. My work
-      focuses on how alignment mechanisms operate in practice and how system behavior responds to real
-      world interaction conditions.
-      I have presented my work at leading conferences including CHI, CSCW, and HCOMP. You can explore my
-      research publications {publicationsLinkElement}.
+      Hi, I’m Claudia, a Computer Science PhD and Human-Centered AI researcher working at the
+      intersection of LLM evaluation, model behavior, AI safety, and real-world governance. In my
+      research, I apply methods from Human-Computer Interaction and computational social science to
+      study how language models and agentic guardrails operate in practice across multilingual and
+      high-stakes contexts. As AI Development Lead at Meta’s Oversight Board, I own data and AI
+      strategy, establish evaluation frameworks for AI tools, and advise Board panels on the
+      practicality and implementation of policy recommendations across Meta’s product ecosystem.
+      Previously, I was a Data Scientist at Twitter Cortex and a Facebook Research Fellow. You can
+      explore my research publications {publicationsLinkElement}.
     </p>
   );
 };

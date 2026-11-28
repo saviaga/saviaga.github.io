@@ -3,7 +3,8 @@ import React from 'react';
 import PageLayout from '../layouts/PageLayout';
 import type { Profile as ProfileType } from '../../types/Profile';
 import Profile from '../elements/Profile';
-import SEO from '../shared/SEO';
+import SEO, { ogTypeProfile } from '../shared/SEO';
+import { defaultSiteDescription } from '../../constants/siteMeta';
 import ErrorBoundary from '../shared/ErrorBoundary';
 
 type AboutScreenProps = {
@@ -13,13 +14,13 @@ type AboutScreenProps = {
 const AboutScreen = (props: AboutScreenProps): React.ReactElement => {
   const { profile } = props;
 
-  const summary: string = profile.summary && profile.summary.length ? profile.summary[0] : '';
-
   return (
     <PageLayout>
+      {/* Renders as "Claudia Flores-Saviaga, PhD | LLM Evaluation, Model Behavior & AI Safety". */}
       <SEO
-        title={`${profile.position}. ${summary}`}
-        description={`${profile.firstName} ${profile.lastName}. ${profile.position}. ${summary}`}
+        title="LLM Evaluation, Model Behavior & AI Safety"
+        description={defaultSiteDescription}
+        type={ogTypeProfile}
       />
       <ErrorBoundary>
         <Profile profile={profile} />
