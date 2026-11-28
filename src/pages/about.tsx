@@ -169,7 +169,7 @@ const AboutPage = (): React.ReactElement => {
           </div>
           <div>
             <p className="font-semibold">Sigma Xi: The Scientific Research Honor Society</p>
-            <p className="text-gray-600">Member</p>
+            <p className="text-gray-600">Member (by invitation only)</p>
           </div>
           <div>
             <p className="font-semibold">Upsilon Pi Epsilon: The Computer Science Honorary Society</p>
