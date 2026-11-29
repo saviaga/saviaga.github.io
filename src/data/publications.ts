@@ -22,14 +22,14 @@ export const publications: Publication[] = [
   {
     title: 'The Impact of Generative AI Coding Assistants on Developers Who Are Visually Impaired',
     authors: ['Claudia Flores-Saviaga', 'Benjamin V. Hanrahan', 'Kashif Imteyaz', 'Steven Clarke', 'Saiph Savage'],
-    summary: ['Study examining how generative AI coding assistants impact blind and visually impaired developers.'],
+    summary: ['Flores-Saviaga, Claudia, et al. "The impact of generative AI coding assistants on developers who are visually impaired." Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems. 2025.'],
     venue: 'ACM CHI Conference on Human Factors in Computing Systems',
     year: 2025,
     date: '2025-04-01',
     publisher: Publisher.CHI,
     type: PublicationType.ConferencePaper,
     link: {
-      url: 'https://doi.org/10.1145/3706598.3714008',
+      url: 'https://dl.acm.org/doi/pdf/10.1145/3706598.3714008',
       caption: 'Read paper',
     },
     doi: '10.1145/3706598.3714008',
@@ -42,6 +42,7 @@ export const publications: Publication[] = [
 
   {
     title: 'Burden of Proof: Lessons Learned for Regulators from the Oversight Board’s Implementation Work',
+    authors: ['Naomi Shiffman', 'Carly Miller', 'Manuel Parra Yagnam', 'Claudia Flores-Saviaga'],
     summary: ['Examines how the Oversight Board tracks and independently verifies Meta’s implementation of its nonbinding recommendations, and the lessons this offers platform regulators.'],
     venue: 'Journal of Online Trust and Safety',
     year: 2024,
@@ -58,17 +59,17 @@ export const publications: Publication[] = [
   {
     title: 'GigSense: An LLM-Infused Tool for Workers’ Collective Intelligence',
     authors: ['Kashif Imteyaz', 'Claudia Flores-Saviaga', 'Saiph Savage'],
-    summary: ['Tool leveraging large language models to enable collective intelligence among gig workers.'],
-    venue: 'arXiv Preprint',
+    summary: ['Imteyaz, K. et al. 2024. GigSense: An LLM-Infused Tool for Workers’ Collective Intelligence. Avances en Interacción Humano-Computadora. 9, 1 (Nov. 2024), 135–145. DOI:https://doi.org/10.47756/aihc.y9i1.159.'],
+    venue: 'Avances en Interacción Humano-Computadora',
     year: 2024,
-    date: '2024-05-01',
-    publisher: Publisher.ArXiv,
+    date: '2024-11-01',
+    publisher: Publisher.AvancesHCI,
     type: PublicationType.JournalArticle,
     link: {
-      url: 'https://arxiv.org/abs/2405.02528',
+      url: 'https://revistaaihc.mx/index.php/aihc/article/view/159',
       caption: 'Read paper',
     },
-    doi: '10.48550/arXiv.2405.02528',
+    doi: '10.47756/aihc.y9i1.159',
     tags: [
       { name: 'Human-Centered AI' },
       { name: 'Crowdsourcing' },
@@ -119,14 +120,14 @@ export const publications: Publication[] = [
   {
     title: 'Inclusive Portraits: Race-Aware Human-in-the-Loop Technology',
     authors: ['Claudia Flores-Saviaga', 'Christopher Curtis', 'Saiph Savage'],
-    summary: ['Race-aware human-in-the-loop system for facial verification, grounded in social theories of race, that improves performance for services serving people of color.'],
+    summary: ['Flores-Saviaga, Claudia, Christopher Curtis, and Saiph Savage. "Inclusive portraits: Race-aware human-in-the-loop technology." Proceedings of the 3rd ACM Conference on Equity and Access in Algorithms, Mechanisms, and Optimization. 2023.'],
     venue: 'ACM Conference on Equity and Access in Algorithms, Mechanisms, and Optimization (EAAMO)',
     year: 2023,
     date: '2023-10-30',
     publisher: Publisher.EAAMO,
     type: PublicationType.ConferencePaper,
     link: {
-      url: 'https://doi.org/10.1145/3617694.3623235',
+      url: 'https://dl.acm.org/doi/pdf/10.1145/3617694.3623235',
       caption: 'Read paper',
     },
     doi: '10.1145/3617694.3623235',
@@ -135,14 +136,14 @@ export const publications: Publication[] = [
   {
     title: 'Datavoidant: An AI System for Addressing Political Data Voids on Social Media',
     authors: ['Claudia Flores-Saviaga', 'Shangbin Feng', 'Saiph Savage'],
-    summary: ['AI system and dashboard that helps independent journalists identify and address political data voids affecting underrepresented communities on social media.'],
+    summary: ['Flores-Saviaga, Claudia, Shangbin Feng, and Saiph Savage. "Datavoidant: An ai system for addressing political data voids on social media." Proceedings of the ACM on human-computer interaction 6.CSCW2 (2022): 1-29.'],
     venue: 'Proceedings of the ACM on Human-Computer Interaction (CSCW)',
     year: 2022,
     date: '2022-11-01',
     publisher: Publisher.CSCW,
     type: PublicationType.JournalArticle,
     link: {
-      url: 'https://doi.org/10.1145/3555616',
+      url: 'https://dl.acm.org/doi/pdf/10.1145/3555616',
       caption: 'Read paper',
     },
     doi: '10.1145/3555616',
@@ -192,7 +193,9 @@ export const publications: Publication[] = [
   },
 
   {
-    title: 'Fighting Disaster Misinformation in Latin America: The #19S Mexican Earthquake Case Study',
+    // Shortened display title (full published title: "Fighting Disaster Misinformation in Latin America:
+    // The #19S Mexican Earthquake Case Study").
+    title: 'The #19S Mexican Earthquake Case Study',
     authors: ['Claudia Flores-Saviaga', 'Saiph Savage'],
     summary: ['Case study of how people used social media to verify news after the 2017 Mexico earthquake, with design recommendations for technologies that support information verification during crises.'],
     venue: 'Personal and Ubiquitous Computing',

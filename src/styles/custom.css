@@ -94,7 +94,8 @@ Mobile navigation fixes
     margin-right: 0 !important;
   }
   
-  header nav ul li a {
+  header nav ul li a,
+  header nav ul li button {
     font-size: 0.6rem !important;
     padding: 0.3rem 0.4rem !important;
     white-space: nowrap !important;
@@ -114,7 +115,8 @@ Mobile navigation fixes
     width: auto !important;
   }
   
-  header nav ul li a {
+  header nav ul li a,
+  header nav ul li button {
     font-size: 0.75rem !important;
     padding: 0.5rem 0.6rem !important;
     display: inline-block !important;

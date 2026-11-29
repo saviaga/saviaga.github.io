@@ -3,6 +3,7 @@ import PageLayout from '../components/layouts/PageLayout';
 import H, { hLevel } from '../components/shared/H';
 import Button from '../components/shared/Button';
 import Alert, { ErrorAlert } from '../components/shared/Alert';
+import SEO from '../components/shared/SEO';
 
 const EMAIL = 'floressaviaga.c@northeastern.edu';
 
@@ -12,7 +13,6 @@ const CONTACT_LINKS: { label: string, text: string, url: string }[] = [
   { label: 'LinkedIn', text: 'linkedin.com/in/saviaga', url: 'https://www.linkedin.com/in/saviaga/' },
   { label: 'Google Scholar', text: 'Google Scholar Profile', url: 'https://scholar.google.com/citations?user=UwGbNv8AAAAJ&hl=en' },
   { label: 'GitHub', text: 'github.com/saviaga', url: 'https://github.com/saviaga' },
-  { label: 'AI Evaluation Blog', text: 'saviaga.github.io/ai-evaluation-blog', url: 'https://saviaga.github.io/ai-evaluation-blog/' },
 ];
 
 function generateMathQuestion(): { a: number; b: number } {
@@ -54,6 +54,10 @@ const ContactPage = (): React.ReactElement => {
 
   return (
     <PageLayout>
+      <SEO
+        title="Contact"
+        description="Contact Claudia Flores-Saviaga, PhD about AI safety, LLM evaluation, model behavior, technical AI governance, research collaborations, and speaking opportunities."
+      />
       <H level={hLevel.h1}>Contact</H>
 
       <div className="mt-8">

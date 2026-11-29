@@ -3,6 +3,8 @@ type Slug = 'home' | 'about' | 'projects' | 'publications' | 'contact' | 'ai-eva
 export type Route = {
   path: string;
   name: string;
+  // When set, the top menu shows this item as a dropdown of these links.
+  children?: Route[];
 };
 
 type Routes = Record<Slug, Route>;
@@ -32,7 +34,7 @@ export const routes: Routes = {
     path: 'https://saviaga.github.io/ai-evaluation-blog',
     name: 'AI Evaluation Blog',
   },
-  // Creative AI writing experiment: kept out of the main (professional) nav, linked from the footer.
+  // Creative AI writing experiment: listed under the "Projects" dropdown.
   clawbotcito: {
     path: 'https://saviaga.com/Clawbotcito',
     name: '🦞 Clawbotcito',
@@ -42,10 +44,16 @@ export const routes: Routes = {
 export const TOP_NAV: Route[] = [
   routes.about,
   routes.publications,
-  routes['ai-evaluation'],
+  // Temporary "Projects" dropdown until the full Projects page is finished.
+  {
+    path: '#projects',
+    name: 'Projects',
+    children: [
+      routes['ai-evaluation'],
+      routes.clawbotcito,
+    ],
+  },
   routes.contact,
 ];
 
-export const FOOTER_NAV: Route[] = [
-  routes.clawbotcito,
-];
+export const FOOTER_NAV: Route[] = [];
