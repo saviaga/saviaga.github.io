@@ -11,12 +11,8 @@ type PublicationsListProps = {
 const PublicationsList = (props: PublicationsListProps): React.ReactElement => {
   const { publications } = props;
 
+  // Shown in the exact order of src/data/publications.ts (newest first).
   const publicationElements = publications
-    .sort((publicationA, publicationB) => {
-      const dateA = new Date(publicationA.date).getTime();
-      const dateB = new Date(publicationB.date).getTime();
-      return dateB - dateA;
-    })
     .map((publication) => {
       return (
         <PublicationPreview

@@ -6,10 +6,11 @@ import HyperLink from './HyperLink';
 type CardTitleProps = {
   children: React.ReactNode,
   link?: Link,
+  newTab?: boolean,
 };
 
 const CardTitle = (props: CardTitleProps): React.ReactElement | null => {
-  const { children, link } = props;
+  const { children, link, newTab = false } = props;
 
   if (!children) {
     return null;
@@ -22,7 +23,7 @@ const CardTitle = (props: CardTitleProps): React.ReactElement | null => {
   );
 
   const linkElement = link ? (
-    <HyperLink link={link}>
+    <HyperLink link={link} newTab={newTab}>
       {headerElement}
     </HyperLink>
   ) : null;

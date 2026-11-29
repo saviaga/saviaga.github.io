@@ -12,6 +12,8 @@ export type HyperLinkProps = {
   hoverClassName?: string | null | undefined,
   startEnhancer?: React.ReactNode,
   formatted?: boolean,
+  // Open external links in a new tab (target="_blank" rel="noopener noreferrer").
+  newTab?: boolean,
   onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void,
 };
 
@@ -25,6 +27,7 @@ const HyperLink = (props: HyperLinkProps): React.ReactElement | null => {
     hoverClassName = null,
     startEnhancer = null,
     formatted = true,
+    newTab = false,
     /* eslint-disable-next-line @typescript-eslint/no-empty-function */
     onClick = (): void => {},
   } = props;
@@ -54,6 +57,8 @@ const HyperLink = (props: HyperLinkProps): React.ReactElement | null => {
       className={`${commonClasses} ${className}`}
       onClick={onClick}
       title={caption}
+      target={newTab && isExternal ? '_blank' : undefined}
+      rel={newTab && isExternal ? 'noopener noreferrer' : undefined}
     >
       {formatted && startEnhancer}
       {formatted && separator}

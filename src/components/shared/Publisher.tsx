@@ -7,10 +7,11 @@ import { Image } from '../../types/Image';
 type PublisherProps = {
   publisher: PublisherT,
   publisherLogo: Image,
+  label?: string,
 };
 
 const Publisher = (props: PublisherProps): React.ReactElement => {
-  const { publisher } = props;
+  const { publisher, label } = props;
 
   return (
     <div
@@ -18,7 +19,7 @@ const Publisher = (props: PublisherProps): React.ReactElement => {
       className="inline-block rounded-sm text-xs font-normal  flex flex-row justify-center items-center gap-1"
     >
       <FaBook className="w-4 h-4 text-black" />
-      <div>{publisher}</div>
+      <div>{label || publisher}</div>
     </div>
   );
 };

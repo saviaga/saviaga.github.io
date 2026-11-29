@@ -6,6 +6,15 @@ import Alert, { ErrorAlert } from '../components/shared/Alert';
 
 const EMAIL = 'floressaviaga.c@northeastern.edu';
 
+// Shown under "Get in Touch". The email address is intentionally not listed (the form still uses it).
+// A "CV / Resume" entry can be added here once a CV PDF is available.
+const CONTACT_LINKS: { label: string, text: string, url: string }[] = [
+  { label: 'LinkedIn', text: 'linkedin.com/in/saviaga', url: 'https://www.linkedin.com/in/saviaga/' },
+  { label: 'Google Scholar', text: 'Google Scholar Profile', url: 'https://scholar.google.com/citations?user=UwGbNv8AAAAJ&hl=en' },
+  { label: 'GitHub', text: 'github.com/saviaga', url: 'https://github.com/saviaga' },
+  { label: 'AI Evaluation Blog', text: 'saviaga.github.io/ai-evaluation-blog', url: 'https://saviaga.github.io/ai-evaluation-blog/' },
+];
+
 function generateMathQuestion(): { a: number; b: number } {
   const a = Math.floor(Math.random() * 9) + 1;
   const b = Math.floor(Math.random() * 9) + 1;
@@ -50,9 +59,25 @@ const ContactPage = (): React.ReactElement => {
       <div className="mt-8">
         <H level={hLevel.h2}>Get in Touch</H>
         <p className="mt-4 font-light">
-          I&apos;m always interested in discussing research collaborations, speaking
-          opportunities, and new projects in Human-Centered AI and HCI.
+          I am open to conversations about AI safety, LLM evaluation, model behavior, technical AI
+          governance, research collaborations, and speaking opportunities.
         </p>
+        <ul className="mt-4 space-y-2 font-light">
+          {CONTACT_LINKS.map(({ label, text, url }) => (
+            <li key={label}>
+              <span className="font-medium">{label}:</span>
+              {' '}
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition duration-200 ease-in-out hover:text-red-600"
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-8 max-w-lg">

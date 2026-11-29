@@ -29,20 +29,23 @@ export const routes: Routes = {
     name: 'Contact',
   },
   'ai-evaluation': {
-    path: 'https://saviaga.github.io/ai-safety-blog',
-    name: 'AI Evaluation',
+    path: 'https://saviaga.github.io/ai-evaluation-blog',
+    name: 'AI Evaluation Blog',
   },
+  // Creative AI writing experiment: kept out of the main (professional) nav, linked from the footer.
   clawbotcito: {
     path: 'https://saviaga.com/Clawbotcito',
-    name: '🦞',
+    name: '🦞 Clawbotcito',
   },
 };
 
 export const TOP_NAV: Route[] = [
   routes.about,
   routes.publications,
+  routes['ai-evaluation'],
   routes.contact,
-  routes.clawbotcito,
 ];
 
-export const FOOTER_NAV: Route[] = [];
+export const FOOTER_NAV: Route[] = [
+  routes.clawbotcito,
+];

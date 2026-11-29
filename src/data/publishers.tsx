@@ -191,6 +191,24 @@ export const publishers: Record<Publisher, PublisherData> = {
   },
 
   // Preprints and Archives
+  [Publisher.EAAMO]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
+  [Publisher.ICWSM]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
+  [Publisher.SocInfo]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
+  [Publisher.NeurIPSWorkshop]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
+  [Publisher.JOTS]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
+  [Publisher.PUC]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
   [Publisher.ArXiv]: {
     logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
     description: (

@@ -15,12 +15,18 @@ export enum Publisher {
   WebSci = 'ACM Web Science Conference',
   CLIHC = 'Latin American Conference on Human-Computer Interaction',
   IEEE = 'IEEE Conference',
+  EAAMO = 'ACM Conference on Equity and Access in Algorithms, Mechanisms, and Optimization',
+  ICWSM = 'AAAI International Conference on Web and Social Media',
+  SocInfo = 'International Conference on Social Informatics',
+  NeurIPSWorkshop = 'NeurIPS Workshop',
 
   // Academic Journals
   TOCHI = 'ACM Transactions on Computer-Human Interaction',
   IJHCS = 'International Journal of Human-Computer Studies',
   TACCESS = 'ACM Transactions on Accessible Computing',
   AvancesHCI = 'Avances en Interacción Humano-Computadora',
+  JOTS = 'Journal of Online Trust and Safety',
+  PUC = 'Personal and Ubiquitous Computing',
 
   // Preprints and Archives
   ArXiv = 'arXiv',
@@ -51,7 +57,7 @@ export enum PublicationType {
 
 export type Publication = {
   title: string;
-  summary: string[];
+  summary?: string[];
   link: Link;
   date: DateString;
   publisher: Publisher;
