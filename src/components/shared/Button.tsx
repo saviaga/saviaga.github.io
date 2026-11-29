@@ -32,8 +32,9 @@ const Button = (props: ButtonProps): React.ReactElement => {
   const defaultClasses = ' transition duration-200 ease-in-out flex flex-row items-center uppercase font-medium text-xs tracking-wider';
 
   const disabledClasses: Record<ButtonKind, string> = {
-    [BUTTON_KIND_PRIMARY]: 'cursor-not-allowed bg-white text-gray-500 hover:bg-white hover:text-gray-500 border-gray-300',
-    [BUTTON_KIND_SECONDARY]: 'cursor-not-allowed bg-white text-gray-500 hover:bg-white hover:text-gray-500 border-gray-300',
+    // Visible but clearly inactive (a light gray button), so it never looks missing.
+    [BUTTON_KIND_PRIMARY]: 'cursor-not-allowed py-2 px-3 rounded shadow-sm border border-solid border-gray-300 bg-gray-200 text-gray-500',
+    [BUTTON_KIND_SECONDARY]: 'cursor-not-allowed py-2 px-3 rounded shadow-sm border border-solid border-gray-300 bg-gray-100 text-gray-500',
   };
 
   const kindClasses: Record<ButtonKind, string> = {
@@ -41,7 +42,8 @@ const Button = (props: ButtonProps): React.ReactElement => {
     [BUTTON_KIND_SECONDARY]: 'bg-white text-black py-2 px-3 rounded shadow-sm border border-solid hover:border-white border-gray-400 hover:bg-black hover:text-white',
   };
 
-  const classes = `${defaultClasses} ${kindClasses[kind]} ${disabled ? disabledClasses[kind] : ''} ${className}`;
+  // Use either the active or the disabled style, never both (they conflict).
+  const classes = `${defaultClasses} ${disabled ? disabledClasses[kind] : kindClasses[kind]} ${className}`;
 
   const separator = startEnhancer ? (
     <span className="w-2" />

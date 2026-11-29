@@ -58,10 +58,8 @@ const ContactPage = (): React.ReactElement => {
         title="Contact"
         description="Contact Claudia Flores-Saviaga, PhD about AI safety, LLM evaluation, model behavior, technical AI governance, research collaborations, and speaking opportunities."
       />
-      <H level={hLevel.h1}>Contact</H>
-
-      <div className="mt-8">
-        <H level={hLevel.h2}>Get in Touch</H>
+      <div>
+        <H level={hLevel.h1}>Get in Touch</H>
         <p className="mt-4 font-light">
           I am open to conversations about AI safety, LLM evaluation, model behavior, technical AI
           governance, research collaborations, and speaking opportunities.
