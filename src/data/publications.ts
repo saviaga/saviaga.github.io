@@ -20,6 +20,22 @@ export const publications: Publication[] = [
   },
 
   {
+    title: 'Co-Designing Collaborative Generative AI Tools for Freelancers',
+    authors: ['Kashif Imteyaz', 'Michael Muller', 'Claudia Flores-Saviaga', 'Saiph Savage'],
+    summary: ['Imteyaz, Kashif, et al. "Co-designing collaborative generative AI tools for freelancers." Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems. 2026.'],
+    venue: 'ACM CHI Conference on Human Factors in Computing Systems',
+    year: 2026,
+    date: '2026-04-01',
+    publisher: Publisher.CHI,
+    type: PublicationType.ConferencePaper,
+    link: {
+      url: 'https://dl.acm.org/doi/pdf/10.1145/3772318.3790280',
+      caption: 'Read paper',
+    },
+    doi: '10.1145/3772318.3790280',
+  },
+
+  {
     title: 'The Impact of Generative AI Coding Assistants on Developers Who Are Visually Impaired',
     authors: ['Claudia Flores-Saviaga', 'Benjamin V. Hanrahan', 'Kashif Imteyaz', 'Steven Clarke', 'Saiph Savage'],
     summary: ['Flores-Saviaga, Claudia, et al. "The impact of generative AI coding assistants on developers who are visually impaired." Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems. 2025.'],
