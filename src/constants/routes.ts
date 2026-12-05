@@ -34,7 +34,7 @@ export const routes: Routes = {
     path: 'https://saviaga.github.io/ai-evaluation-blog',
     name: 'AI Evaluation Blog',
   },
-  // Creative AI writing experiment: listed under the "Projects" dropdown.
+  // Creative AI writing experiment.
   clawbotcito: {
     path: 'https://saviaga.com/Clawbotcito',
     name: '🦞 Clawbotcito',
@@ -44,15 +44,6 @@ export const routes: Routes = {
 export const TOP_NAV: Route[] = [
   routes.about,
   routes.publications,
-  // Temporary "Projects" dropdown until the full Projects page is finished.
-  {
-    path: '#projects',
-    name: 'Projects',
-    children: [
-      routes['ai-evaluation'],
-      routes.clawbotcito,
-    ],
-  },
   routes.contact,
 ];
 

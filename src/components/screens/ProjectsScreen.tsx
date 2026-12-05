@@ -1,115 +1,190 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { FaGithub } from '@react-icons/all-files/fa/FaGithub';
+import { IoPlay } from '@react-icons/all-files/io5/IoPlay';
+import { FiChevronDown } from '@react-icons/all-files/fi/FiChevronDown';
+import { FiChevronUp } from '@react-icons/all-files/fi/FiChevronUp';
 
-import { Project as ProjectType, Projects as ProjectsType } from '../../types/Project';
-import ProjectsList from '../elements/ProjectsList';
+import {
+  ProjectItem,
+  categoryTabs,
+  ALL_CATEGORY,
+  ProjectCategory,
+} from '../../data/projectSections';
 import PageLayout from '../layouts/PageLayout';
 import PageHeader from '../shared/PageHeader';
-import Badge from '../shared/Badge';
-import Row from '../shared/Row';
 import SEO from '../shared/SEO';
-import ProjectFilters, {
-  sortByStarsDesc, sortByStartDateAsc,
-  sortByStartDateDesc,
-  SortOption, supportedSortOptions,
-} from '../elements/ProjectFilters';
-import { getGitHubProjectStars, getTotalGetHubProjectStars, projectMapToArray } from '../../utils/project';
-import Stars from '../shared/Stars';
-import { getStringSearchParam, setSearchParam } from '../../utils/url';
+import H, { hLevel } from '../shared/H';
+import ButtonLink from '../shared/ButtonLink';
 
 type ProjectsScreenProps = {
-  projects: ProjectsType,
+  projects: ProjectItem[];
 };
 
-type ProjectSorter = {
-  // Returns -1, 0, +1.
-  sort: (a: ProjectType, b: ProjectType) => number,
-};
+const ProjectCard = ({ project }: { project: ProjectItem }): React.ReactElement => {
+  const [expanded, setExpanded] = useState(false);
 
-type ProjectSorters = Record<SortOption, ProjectSorter>;
+  const gitHubLink = project.gitHubUrl
+    ? { url: project.gitHubUrl, caption: 'GitHub' }
+    : undefined;
 
-const SORT_PARAM_NAME = 'sort';
+  const demoLink = project.demoUrl
+    ? { url: project.demoUrl, caption: 'Demo' }
+    : undefined;
 
-// @ts-ignore
-const projectSorters: ProjectSorters = {
-  [sortByStartDateDesc]: {
-    sort: (a: ProjectType, b: ProjectType): number => {
-      if (!a?.startDate || !b.startDate || a.startDate === b.startDate) {
-        return 0;
-      }
-      return a.startDate > b.startDate ? -1 : 1;
-    },
-  },
-  [sortByStartDateAsc]: {
-    sort: (a: ProjectType, b: ProjectType): number => {
-      if (!a?.startDate || !b.startDate || a.startDate === b.startDate) {
-        return 0;
-      }
-      return a.startDate < b.startDate ? -1 : 1;
-    },
-  },
-  [sortByStarsDesc]: {
-    sort: (a: ProjectType, b: ProjectType): number => {
-      const aStars = getGitHubProjectStars(a) || 0;
-      const bStars = getGitHubProjectStars(b) || 0;
-      if (aStars === bStars) {
-        return 0;
-      }
-      return aStars > bStars ? -1 : 1;
-    },
-  },
-};
+  const tags = project.tags?.length ? (
+    <div className="flex flex-wrap gap-1.5 mt-3">
+      {project.tags.map((tag) => (
+        <span
+          key={tag}
+          className="inline-block bg-gray-200 rounded-sm px-2 py-0.5 text-xs font-normal text-gray-600"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  ) : null;
 
-const getDefaultSortOption = (): SortOption => {
-  const defaultOption = sortByStartDateDesc;
-  // @ts-ignore
-  const sortFromURL: SortOption = getStringSearchParam(SORT_PARAM_NAME, defaultOption);
-  if (supportedSortOptions.includes(sortFromURL)) {
-    return sortFromURL;
-  }
-  return defaultOption;
+  const hasDetails = project.details && project.details.length > 0;
+
+  const detailsToggle = hasDetails ? (
+    <button
+      type="button"
+      onClick={() => setExpanded(!expanded)}
+      className="inline-flex items-center bg-white py-1.5 px-3 rounded shadow-sm border border-solid border-gray-300 text-sm transition duration-200 ease-in-out hover:bg-black hover:text-white"
+    >
+      {expanded ? <FiChevronUp className="mr-1.5" /> : <FiChevronDown className="mr-1.5" />}
+      {expanded ? 'Less' : 'Details'}
+    </button>
+  ) : null;
+
+  const detailsList = expanded && project.details ? (
+    <div className="border-t border-gray-100 pt-4">
+      <ul className="space-y-1.5">
+        {project.details.map((detail, i) => (
+          // eslint-disable-next-line react/no-array-index-key
+          <li key={i} className="flex text-sm text-gray-600 font-light">
+            <span className="text-gray-400 mr-2">&rsaquo;</span>
+            <span>{detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : null;
+
+  const thumbnail = project.thumbnail ? (
+    <div className="flex-shrink-0 w-full sm:w-48 h-36 overflow-hidden rounded-t-md sm:rounded-t-none sm:rounded-l-md">
+      <img
+        src={project.thumbnail}
+        alt={project.title}
+        className="w-full h-full object-cover object-top"
+      />
+    </div>
+  ) : null;
+
+  return (
+    <div className="shadow-card rounded-md overflow-hidden bg-white">
+      <div className="flex flex-col sm:flex-row">
+        {thumbnail}
+        <div className="flex-1 p-5">
+          <div className="flex items-center justify-between mb-2">
+            <H level={hLevel.h3} className="font-semibold">
+              {project.title}
+            </H>
+            <span className="text-xs text-gray-400 ml-3 whitespace-nowrap">
+              {project.category}
+            </span>
+          </div>
+          <p className="font-light text-sm text-gray-600 mb-3">
+            {project.description}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {gitHubLink ? (
+              <ButtonLink
+                link={gitHubLink}
+                startEnhancer={<FaGithub />}
+              >
+                Source
+              </ButtonLink>
+            ) : null}
+            {demoLink ? (
+              <ButtonLink
+                link={demoLink}
+                startEnhancer={<IoPlay />}
+              >
+                Demo
+              </ButtonLink>
+            ) : null}
+            {detailsToggle}
+          </div>
+          {tags}
+        </div>
+      </div>
+      {detailsList ? (
+        <div className="px-5 pb-5">
+          {detailsList}
+        </div>
+      ) : null}
+    </div>
+  );
 };
 
 const ProjectsScreen = (props: ProjectsScreenProps): React.ReactElement => {
   const { projects } = props;
+  const [activeCategory, setActiveCategory] = useState<string>(ALL_CATEGORY);
 
-  const [sortBy, setSortBy] = useState<SortOption>(getDefaultSortOption());
-  const [filteredProjects, setFilteredProjects] = useState<ProjectType[]>(
-    projectMapToArray(projects),
-  );
+  const filteredProjects = activeCategory === ALL_CATEGORY
+    ? projects
+    : projects.filter((p) => p.category === activeCategory);
 
-  const onSort = (newSortOption: SortOption): void => {
-    setSearchParam(SORT_PARAM_NAME, newSortOption);
-    setSortBy(newSortOption);
+  const getCategoryCount = (category: string): number => {
+    if (category === ALL_CATEGORY) return projects.length;
+    return projects.filter((p) => p.category === category).length;
   };
-
-  /* eslint-disable react-hooks/exhaustive-deps */
-  useEffect(() => {
-    const sortedProjects = [...filteredProjects].sort(projectSorters[sortBy].sort);
-    setFilteredProjects(sortedProjects);
-  }, [sortBy]);
-
-  const projectsNum = filteredProjects.length;
 
   return (
     <PageLayout>
       <SEO
         title="Projects"
-        description="Projects and experiments that help people learn"
+        description="Applications, tools, LLM alignment experiments, and learning projects by Claudia Flores-Saviaga"
       />
-      <Row>
-        <PageHeader>Projects</PageHeader>
-        <Badge className="ml-3 self-start">{projectsNum}</Badge>
-      </Row>
-      <Row className="mb-6 justify-between">
-        <ProjectFilters onSort={onSort} sortBy={sortBy} />
-        <Row className="ml-3">
-          <div className="text-sm text-gray-500 mr-1">
-            Total stars:
-          </div>
-          <Stars stars={getTotalGetHubProjectStars(projects)} />
-        </Row>
-      </Row>
-      <ProjectsList projects={filteredProjects} />
+      <PageHeader>Projects</PageHeader>
+
+      {/* Category tabs */}
+      <div className="border-b border-gray-200 mb-8">
+        <div className="flex flex-wrap gap-1">
+          {categoryTabs.map((tab) => {
+            const isActive = activeCategory === tab.category;
+            const count = getCategoryCount(tab.category);
+            return (
+              <button
+                key={tab.category}
+                type="button"
+                onClick={() => setActiveCategory(tab.category)}
+                className={`
+                  px-4 py-2.5 text-sm font-medium transition duration-200 ease-in-out
+                  border-b-2 -mb-px
+                  ${isActive
+                    ? 'border-red-600 text-red-600'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  }
+                `}
+              >
+                {tab.label}
+                <span className={`ml-1.5 text-xs ${isActive ? 'text-red-400' : 'text-gray-400'}`}>
+                  ({count})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Project list */}
+      <div className="grid gap-6 grid-cols-1">
+        {filteredProjects.map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
+      </div>
     </PageLayout>
   );
 };
