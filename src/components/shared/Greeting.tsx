@@ -27,13 +27,16 @@ const Greeting = (): React.ReactElement => {
   return (
     <p className="font-light">
       Hi, I’m Claudia, a Computer Science PhD and Human-Centered AI researcher working at the
-      intersection of LLM evaluation, model behavior, AI safety, and real-world governance. In my
-      research, I apply methods from Human-Computer Interaction and computational social science to
-      study how language models and agentic guardrails operate in practice across multilingual and
-      high-stakes contexts. As AI Development Lead at Meta’s Oversight Board, I own data and AI
-      strategy, establish evaluation frameworks for AI tools, and advise Board panels on the
-      practicality and implementation of policy recommendations across Facebook, Instagram, and
-      Threads. Previously, I was a Data Scientist at Twitter Cortex and a Meta Research Fellow. You can
+      intersection of LLM evaluation, model behavior, AI safety, and AI and platform governance. In
+      my research, I use methods from Human-Computer Interaction, such as human evaluation and
+      working with domain experts, to study how language models and agentic guardrails behave in
+      practice across multilingual and high-stakes contexts. I also use computational social
+      science to study online platforms and influence operations. As AI Development Lead at Meta’s
+      Oversight Board, I drive the Board’s AI strategy and build frameworks to evaluate LLMs and
+      LLM-based tools. I also monitor how Board decisions are implemented and advise Board panels
+      on the practicality and implementation of policy recommendations across Facebook,
+      Instagram, and Threads. Previously, I was a Data Scientist at Twitter Cortex and a Meta
+      Research Fellow. You can
       explore my research publications {publicationsLinkElement}.
     </p>
   );

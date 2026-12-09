@@ -17,12 +17,14 @@ const AboutPage = (): React.ReactElement => {
         <H level={hLevel.h2}>Bio</H>
         <p className="mt-4 font-light leading-relaxed">
           Claudia Flores-Saviaga, PhD, is a computer scientist and human-centered AI researcher
-          working at the intersection of AI safety, LLM evaluation, and real-world governance. She
-          is AI Development Lead at Meta’s Oversight Board, where she leads data and AI strategy and
-          uses technical analysis to advise Board panels on policy recommendations for Facebook,
-          Instagram, and Threads. Her research on multilingual agentic guardrails and model behavior
-          appears at NeurIPS, CHI, CSCW, and ICWSM. Previously, she was a Data Scientist at Twitter
-          Cortex and a Meta Research Fellow.
+          working at the intersection of AI safety, LLM evaluation, and AI and platform governance.
+          She is AI Development Lead at Meta’s Oversight Board, where she drives the Board’s AI
+          strategy and builds frameworks to evaluate LLMs and LLM-based tools. She also monitors how
+          Board decisions are implemented and uses technical analysis to advise Board panels on
+          policy recommendations for Facebook, Instagram, and Threads. Her research on multilingual
+          agentic guardrails and model behavior appears at NeurIPS, CHI, CSCW, and ICWSM, and she
+          uses computational social science to study online platforms and influence operations.
+          Previously, she was a Data Scientist at Twitter Cortex and a Meta Research Fellow.
         </p>
       </div>
 
