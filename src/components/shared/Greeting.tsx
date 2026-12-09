@@ -32,8 +32,8 @@ const Greeting = (): React.ReactElement => {
       study how language models and agentic guardrails operate in practice across multilingual and
       high-stakes contexts. As AI Development Lead at Meta’s Oversight Board, I own data and AI
       strategy, establish evaluation frameworks for AI tools, and advise Board panels on the
-      practicality and implementation of policy recommendations across Meta’s product ecosystem.
-      Previously, I was a Data Scientist at Twitter Cortex and a Meta Research Fellow. You can
+      practicality and implementation of policy recommendations across Facebook, Instagram, and
+      Threads. Previously, I was a Data Scientist at Twitter Cortex and a Meta Research Fellow. You can
       explore my research publications {publicationsLinkElement}.
     </p>
   );

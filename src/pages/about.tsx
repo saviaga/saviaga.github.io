@@ -16,24 +16,13 @@ const AboutPage = (): React.ReactElement => {
       <div className="mt-8">
         <H level={hLevel.h2}>Bio</H>
         <p className="mt-4 font-light leading-relaxed">
-          Hi, I’m Claudia, a Computer Science PhD and Human-Centered AI researcher working at the
-          intersection of LLM evaluation, model behavior, AI safety, and real-world governance.
-        </p>
-        <p className="mt-4 font-light leading-relaxed">
-          In my research, I apply methods from Human-Computer Interaction and computational social
-          science to study how large language models and agentic systems behave under real-world
-          social, multilingual, and policy constraints. My recent work examines context-aware agentic
-          guardrails across languages (NeurIPS 2026) and model evaluation awareness, alongside
-          published research at CHI, CSCW, HCOMP, ICWSM, and EAAMO.
-        </p>
-        <p className="mt-4 font-light leading-relaxed">
-          In industry, I am AI Development Lead at Meta’s Oversight Board, where I own data and AI
-          strategy, establish evaluation frameworks for AI tools (accuracy, reliability, bias,
-          security, and human oversight), monitor Meta’s implementation of Board decisions, and use
-          technical analysis to advise Board panels on policy recommendations, including their
-          practicality and implementation by human content moderators and automated systems across
-          Meta’s product ecosystem (Facebook, Instagram, and Threads). Previously, I was a Data
-          Scientist at Twitter Cortex and a Facebook Computational Social Science Research Fellow.
+          Claudia Flores-Saviaga, PhD, is a computer scientist and human-centered AI researcher
+          working at the intersection of AI safety, LLM evaluation, and real-world governance. She
+          is AI Development Lead at Meta’s Oversight Board, where she leads data and AI strategy and
+          uses technical analysis to advise Board panels on policy recommendations for Facebook,
+          Instagram, and Threads. Her research on multilingual agentic guardrails and model behavior
+          appears at NeurIPS, CHI, CSCW, and ICWSM. Previously, she was a Data Scientist at Twitter
+          Cortex and a Meta Research Fellow.
         </p>
       </div>
 
