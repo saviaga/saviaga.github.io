@@ -32,11 +32,12 @@ const Greeting = (): React.ReactElement => {
       working with domain experts, to study how language models and agentic guardrails behave in
       practice across multilingual and high-stakes contexts. As AI Development Lead at Meta’s
       Oversight Board, I drive the Board’s AI strategy and build frameworks to evaluate LLMs and
-      LLM-based tools. I use computational social science to analyze online platforms and
-      influence operations, informing my advice to Board panels on the practicality and
-      implementation of policy recommendations across Facebook, Instagram, and Threads, and I
-      assess how Meta implements the Board’s recommendations. Previously, I was a Data Scientist
-      at Twitter Cortex and a Meta Research Fellow. You can
+      LLM-based tools. I analyze online platforms and influence operations across social media
+      using computational social science and open-source investigation methods. My reports inform
+      my advice to Board panels on the practicality and implementation of policy recommendations
+      across Facebook, Instagram, and Threads, and I assess how Meta implements the Board’s
+      recommendations. Previously, I was a Data Scientist at Twitter Cortex and a Meta Research
+      Fellow. You can
       explore my research publications {publicationsLinkElement}.
     </p>
   );
