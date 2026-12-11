@@ -73,6 +73,20 @@ export const publications: Publication[] = [
   },
 
   {
+    title: 'Generative Artificial Intelligence and Elections',
+    authors: ['Claudia Flores-Saviaga', 'Saiph Savage'],
+    venue: 'Center for Media Engagement',
+    year: 2024,
+    date: '2024-01-01',
+    publisher: Publisher.CME,
+    type: PublicationType.Report,
+    link: {
+      url: 'https://mediaengagement.org/research/generative-artificial-intelligence-and-elections',
+      caption: 'Read report',
+    },
+  },
+
+  {
     title: 'GigSense: An LLM-Infused Tool for Workers’ Collective Intelligence',
     authors: ['Kashif Imteyaz', 'Claudia Flores-Saviaga', 'Saiph Savage'],
     summary: ['Imteyaz, K. et al. 2024. GigSense: An LLM-Infused Tool for Workers’ Collective Intelligence. Avances en Interacción Humano-Computadora. 9, 1 (Nov. 2024), 135–145. DOI:https://doi.org/10.47756/aihc.y9i1.159.'],

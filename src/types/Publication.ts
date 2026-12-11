@@ -19,6 +19,7 @@ export enum Publisher {
   ICWSM = 'AAAI International Conference on Web and Social Media',
   SocInfo = 'International Conference on Social Informatics',
   NeurIPSWorkshop = 'NeurIPS Workshop',
+  CME = 'Center for Media Engagement',
 
   // Academic Journals
   TOCHI = 'ACM Transactions on Computer-Human Interaction',
@@ -52,6 +53,7 @@ export enum PublicationType {
   Poster = 'Poster',
   Talk = 'Talk',
   Demo = 'Demo',
+  Report = 'Report',
   Media = 'Media Mention',
 }
 

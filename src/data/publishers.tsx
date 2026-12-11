@@ -203,6 +203,9 @@ export const publishers: Record<Publisher, PublisherData> = {
   [Publisher.NeurIPSWorkshop]: {
     logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
   },
+  [Publisher.CME]: {
+    logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
+  },
   [Publisher.JOTS]: {
     logo: { srcPath: 'publishers/hacker-news.png' }, // Placeholder
   },
