@@ -19,7 +19,7 @@ export enum Publisher {
   ICWSM = 'AAAI International Conference on Web and Social Media',
   SocInfo = 'International Conference on Social Informatics',
   NeurIPSWorkshop = 'NeurIPS Workshop',
-  CME = 'Center for Media Engagement',
+  CME = 'Center for Media Engagement, The University of Texas at Austin',
 
   // Academic Journals
   TOCHI = 'ACM Transactions on Computer-Human Interaction',

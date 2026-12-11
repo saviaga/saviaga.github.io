@@ -75,7 +75,7 @@ export const publications: Publication[] = [
   {
     title: 'Generative Artificial Intelligence and Elections',
     authors: ['Claudia Flores-Saviaga', 'Saiph Savage'],
-    venue: 'Center for Media Engagement',
+    venue: 'Center for Media Engagement, The University of Texas at Austin',
     year: 2024,
     date: '2024-01-01',
     publisher: Publisher.CME,
@@ -303,7 +303,7 @@ export const publications: Publication[] = [
   },
 
   {
-    title: 'Mobilizing the Trump Train: Understanding Collective Action in a Political Trolling Community',
+    title: 'Understanding Collective Action in a Political Trolling Community',
     authors: ['Claudia Flores-Saviaga', 'Brian C. Keegan', 'Saiph Savage'],
     summary: ['Longitudinal analysis of more than 16 million Reddit comments examining how a political community mobilized participation and built a shared identity.'],
     venue: 'AAAI International Conference on Web and Social Media (ICWSM)',
