@@ -1,4 +1,4 @@
-type Slug = 'home' | 'about' | 'projects' | 'publications' | 'contact' | 'ai-evaluation' | 'clawbotcito';
+type Slug = 'home' | 'about' | 'projects' | 'publications' | 'safety-evals-atlas' | 'contact' | 'ai-evaluation' | 'clawbotcito';
 
 export type Route = {
   path: string;
@@ -26,6 +26,10 @@ export const routes: Routes = {
     path: '/publications',
     name: 'Publications',
   },
+  'safety-evals-atlas': {
+    path: '/safety-evals-atlas',
+    name: 'Safety Evals Atlas',
+  },
   contact: {
     path: '/contact',
     name: 'Contact',
@@ -44,6 +48,7 @@ export const routes: Routes = {
 export const TOP_NAV: Route[] = [
   routes.about,
   routes.publications,
+  routes['safety-evals-atlas'],
   routes.contact,
 ];
 
