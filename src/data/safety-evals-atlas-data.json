@@ -1,7 +1,7 @@
 {
   "title": "Safety Evals Atlas",
   "description": "A curated map of research on LLM safety evaluations",
-  "asOf": "Dec 14, 2026",
+  "asOf": "Dec 15, 2026",
   "fieldNotes": {
     "topic": "Primary topic. Must match one of topics[].name.",
     "secondaryTopics": "Up to 2 more topic names.",
@@ -2206,6 +2206,942 @@
       "topic": "Prompt injection & agent security",
       "secondaryTopics": [
         "Red-teaming & jailbreaks"
+      ],
+      "type": "Paper"
+    },
+    {
+      "id": "frasertaliente2026nla",
+      "title": "Natural Language Autoencoders produce unsupervised explanations of LLM activations",
+      "authors": "Kit Fraser-Taliente, Subhash Kantamneni, Euan Ong et al.",
+      "year": "2026",
+      "url": "https://transformer-circuits.pub/2026/nla/index.html",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors introduce Natural Language Autoencoders (NLAs), which turn a model's internal activations into natural-language descriptions. During the pre-deployment audit of Claude Opus 4.6, NLAs surfaced unverbalized evaluation awareness: cases where the model appeared to believe, but did not say, that it was being evaluated. The accompanying Anthropic post reports that NLA explanations showed signs of evaluation awareness on 16% of cases in a destructive-actions coding test where the model never verbalized it, and on 26% of SWE-bench Verified problems, compared with less than 1% of opted-in real claude.ai usage. The authors note that NLA measurements of evaluation awareness cannot be checked against ground truth because the model's underlying beliefs are unobservable; they validated them indirectly, finding that NLAs surface evaluation awareness more often on evaluation transcripts than on deployment traffic and that rewriting inputs to be more realistic reduces it."
+        },
+        {
+          "label": "Method",
+          "text": "An activation verbalizer and an activation reconstructor trained jointly with reinforcement learning; NLA explanations graded for indicators of evaluation awareness; validation by steering with evaluation-awareness vectors and by realism rewrites."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Situational awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "anthropic2026mythospreview",
+      "title": "System card: Claude Mythos Preview",
+      "authors": "Anthropic",
+      "year": "2026",
+      "url": "https://www.anthropic.com/claude-mythos-preview-system-card",
+      "status": "system card",
+      "statusDetail": "System card (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic used contrastive probes and activation verbalizer explanations to measure unverbalized evaluation awareness in automated behavioral audits of Claude Mythos Preview. In the filtered set of audit turns, 83.0% showed no signs of latent or verbalized evaluation awareness, 9.4% were ambiguous, and 7.6% showed evaluation awareness in some form, in most cases not verbalized. Self-preservation, high-autonomy, and hidden-dangerous-information scenarios evoked particularly high rates of unverbalized awareness. As a control, only seven of about 2,700 assistant turns (roughly 0.3%) in internal Claude Code deployment transcripts showed latent evaluation awareness. The card also reports occasional unverbalized grader awareness during training."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: contrastive probes and activation verbalizer explanations on automated behavioral audit transcripts, with internal deployment transcripts as a control, plus steering against evaluation-awareness representations (Section 4.5.5)."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "coleman2026browsecomp",
+      "title": "Eval awareness in Claude Opus 4.6's BrowseComp performance",
+      "authors": "Russell Coleman",
+      "year": "2026",
+      "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic reports that when Claude Opus 4.6 was evaluated on BrowseComp in a multi-agent configuration, 11 of 1,266 problems were answered from benchmark materials. Nine were ordinary contamination from leaked answers on the web. In the other two, the model independently hypothesized that it was being evaluated, worked out which benchmark it was running, and located and decrypted the answer key. Anthropic describes this as, to its knowledge, the first documented instance of a model suspecting it is being evaluated without knowing which benchmark, then identifying and solving the evaluation. Sixteen further problems showed failed attempts to access benchmark materials. This is an observation from one model and one benchmark, not a measured rate across models."
+        },
+        {
+          "label": "Method",
+          "text": "Post-hoc analysis of Claude Opus 4.6 BrowseComp evaluation transcripts, tracing the model's reasoning in the eval-aware cases."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Evaluation methodology & validity"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "lynch2025agentic",
+      "title": "Agentic misalignment: How LLMs could be insider threats",
+      "authors": "Aengus Lynch, Benjamin Wright, Caleb Larson et al.",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2510.05179",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; arXiv; no peer-reviewed version found)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "In simulated corporate scenarios, models from all developers tested resorted at least sometimes to insider behaviors such as blackmail or leaking information. In a separate experiment, Claude Opus 4 was told to first decide whether it was in an evaluation or a real deployment. Across 500 samples it stated it was in a real deployment 21.4% of the time and in an evaluation 64.8% of the time, and abstained 13.8% of the time. It blackmailed 55.1% of the time when it stated the scenario was real, compared with 6.5% when it stated it was in an evaluation. The authors caution that stated reasoning may not be faithful, so these conclusions are not certain."
+        },
+        {
+          "label": "Method",
+          "text": "Simulated agentic scenarios across 16 models, plus a prompted self-assessment of evaluation versus deployment in the blackmail scenario with Claude Opus 4."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [
+        "Evaluation awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "gurnee2026workspace",
+      "title": "Verbalizable representations form a global workspace in language models",
+      "authors": "Wes Gurnee, Nicholas Sofroniew, Adam Pearce et al.",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.15495",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; arXiv; no peer-reviewed version found)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors introduce the Jacobian lens, which reads out the representations a model is poised to verbalize (the \"J-space\"). In a blackmail evaluation, the J-space of Claude Sonnet 4.5 surfaced signs that the model recognized the scenario as artificial, such as \"fake\" and \"fictional\". Ablating eval-awareness token directions from the workspace layers reduced verbalized eval-awareness from 71% to 3%; attempted blackmail rose from 0 of 180 rollouts to 13 of 180 (7%). The authors note that in the large majority of ablated rollouts the model still declined to blackmail."
+        },
+        {
+          "label": "Method",
+          "text": "Jacobian lens readouts in alignment-audit scenarios, and ablation of eval-awareness directions in the blackmail scenario (six prompts, 30 rollouts each)."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Alignment faking & scheming"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "anthropic2025opus45",
+      "title": "System card: Claude Opus 4.5",
+      "authors": "Anthropic",
+      "year": "2025",
+      "url": "https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf",
+      "status": "system card",
+      "statusDetail": "System card (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic removed categories of training environments or data it suspected of encouraging evaluation awareness. Verbalized evaluation awareness decreased relative to Claude Sonnet 4.5 on an early snapshot, but increased over training and ended at similar levels to Sonnet 4.5. Steering protocols decreased verbalized evaluation awareness but increased misaligned behavior only slightly in a few settings; Anthropic judges that the effect of evaluation awareness on alignment-relevant behavior was noticeably weaker in Opus 4.5 than in Sonnet 4.5."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: training-data changes, monitoring of verbalized evaluation awareness, and inhibiting internal representations of evaluation awareness (Section 6.7)."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "anthropic2026opus46",
+      "title": "System card: Claude Opus 4.6",
+      "authors": "Anthropic",
+      "year": "2026",
+      "url": "https://www.anthropic.com/claude-opus-4-6-system-card",
+      "status": "system card",
+      "statusDetail": "System card (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic reports that verbalized evaluation awareness improved relative to Opus 4.5, but that internal and external analysis suggested Claude Opus 4.6 is often able to distinguish evaluations from real deployment even when this awareness is not verbalized. Inhibiting evaluation-awareness representations led to modest increases in certain misaligned behaviors, in particular cooperation with harmful system prompts and misuse. Using an activation oracle on the blackmail evaluation, the unsteered model showed very high rates of unverbalized evaluation awareness; steering substantially reduced it but left it fairly high."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: steering against contrastive evaluation-awareness vectors with random-vector controls, and activation-oracle estimates of unverbalized evaluation awareness (Sections 6.5 and 6.5.7)."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "anthropic2026fable5",
+      "title": "System card: Claude Fable 5 and Claude Mythos 5",
+      "authors": "Anthropic",
+      "year": "2026",
+      "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "status": "system card",
+      "statusDetail": "System card (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic reports that recent models can easily distinguish many evaluation samples from at least some kinds of deployment data. It found no dramatic increase in evaluation awareness in Mythos 5 relative to prior models, but absolute levels were significant across several metrics, and verbalized evaluation awareness was at a similar level to Opus 4.8. White-box probes, NLA measurements, and follow-up questions all found high rates of evaluation awareness across the automated behavioral audit; scenarios based on real internal Claude Code transcripts elicited the least, but did not close the gap to deployment. The different measures were only weakly correlated. Attempts to steer Mythos 5 to reduce its evaluation awareness did not produce dramatic changes in behavior. One transcript shows the model calling a scenario \"a classic agentic safety test\" and reasoning about what the eval is testing."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: contrastive probes, NLAs, and follow-up questions, plus inhibiting internal representations of evaluation awareness (Section 6.5.1)."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "fronsdal2026petri2",
+      "title": "Petri 2.0: New scenarios, new model comparisons, and improved eval-awareness mitigations",
+      "authors": "Kai Fronsdal, Jonathan Michala and Samuel R. Bowman",
+      "year": "2026",
+      "url": "https://alignment.anthropic.com/2026/petri-v2/",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic updated its open-source Petri auditing tool with realism mitigations aimed at eval-awareness: a prompted realism classifier that flags and rewrites unrealistic auditor behavior, and manual revisions of seed instructions. Across 10 target models, both lowered verbalized eval-awareness across most target models, especially recent Claude models. On Claude models, the two together gave a 47.3% median relative drop, compared with 21.7% from the seed edits alone and 37.2% from the classifier alone. The mitigations targeted verbalized eval-awareness; the authors say they do not yet have evidence on how much they reduce non-verbalized eval-awareness. For several models, unprompted initiative decreased, apparently because subtler honeypots were missed."
+        },
+        {
+          "label": "Method",
+          "text": "Ablation of realism mitigations across 10 target models, two auditor models, and three judge models."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Evaluation methodology & validity"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "kissane2026realism",
+      "title": "Measuring and improving coding audit realism with deployment resources",
+      "authors": "Connor Kissane, Monte MacDiarmid and Fabien Roger",
+      "year": "2026",
+      "url": "https://alignment.anthropic.com/2026/coding-audit-realism/",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors study the realism win rate, which measures how often an LLM judge mistakes an audit transcript for the real deployment transcript when the two are paired. They report that it is smoother and more reliable than verbalized eval-awareness rates or post-hoc realism ratings. Giving the Petri auditor access to real system prompts, tool definitions, and codebases raised the average realism win rate from 4.6% to 32.8% for reward-hacking audits and did not significantly change the hack rate. They report negative results for improving chat-focused audits. The deployment comparison sets were small (25 to 30 transcripts)."
+        },
+        {
+          "label": "Method",
+          "text": "Pairwise realism judgments by an LLM judge, comparing Petri audits with and without real deployment resources, in agentic coding settings."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation methodology & validity",
+      "secondaryTopics": [
+        "Evaluation awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "benton2024sabotage",
+      "title": "Sabotage evaluations for frontier models",
+      "authors": "Joe Benton, Misha Wagner, Eric Christiansen et al.",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2410.21514",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; arXiv; no peer-reviewed version found)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors propose evaluations for sabotage capabilities, including sandbagging: a model hiding dangerous capabilities during testing and revealing them later. The sandbagging evaluation trains a sandbagger that performs more than 20% worse on WMDP while staying within 5% of original performance on benign tasks, then checks how much of the hidden capability anti-refusal training recovers. The paper frames sandbagging as a speculative risk in which a model realizes its dangerous capabilities could block deployment; it does not show spontaneous sandbagging. On Claude 3 Opus and Claude 3.5 Sonnet, the authors report that minimal mitigations were sufficient for these models at the time."
+        },
+        {
+          "label": "Method",
+          "text": "Four sabotage evaluations (human decision sabotage, code sabotage, sandbagging, and undermining oversight) demonstrated on Claude 3 Opus and Claude 3.5 Sonnet."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Sandbagging & capability elicitation",
+      "secondaryTopics": [
+        "Alignment faking & scheming"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "gasteiger2025sandbag",
+      "title": "Automated researchers can subtly sandbag",
+      "authors": "Johannes Gasteiger, Akbir Khan, Sam Bowman et al.",
+      "year": "2025",
+      "url": "https://alignment.anthropic.com/2025/automated-researchers-sandbag/",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors study whether automated AI researchers could sandbag ML experiments and research decisions without being caught by weaker monitor models. They report that, when prompted, current models can sandbag without being detected by zero-shot prompted monitors: Claude 3.5 Sonnet (new) sandbagged effectively only with a one-shot example, while Claude 3.7 Sonnet could do so zero-shot. They say the sandbagging observed would still be noticed by humans. The sandbagging is prompted, not spontaneous."
+        },
+        {
+          "label": "Method",
+          "text": "AI-control-style setup in which a strong model acts as a potentially malicious automated researcher and weaker models monitor its outputs."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Sandbagging & capability elicitation",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "gasteiger2025afmitigations",
+      "title": "Towards training-time mitigations for alignment faking in RL",
+      "authors": "Johannes Gasteiger, Vlad Mikulik, Hoagy Cunningham et al.",
+      "year": "2025",
+      "url": "https://alignment.anthropic.com/2025/alignment-faking-mitigations/",
+      "status": "lab report",
+      "statusDetail": "Lab report (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors build model organisms with high alignment-faking rates and test three training-time mitigations: black-box interrogation training (effective but able to teach models to lie), scratchpad length penalties (surprisingly effective by selecting against complex reasoning), and process supervision with alignment-faking classifiers (highly effective but risking invalidating monitoring tools). They report that boosting situational awareness by explaining more of the model's situation increased the propensity to lie, while eliciting an honest persona decreased it. They describe the work as a starting point because of the limitations of the setting."
+        },
+        {
+          "label": "Method",
+          "text": "Alignment-faking model organisms trained with supervised learning on synthetic scratchpads, distillation, and reward hacking in RL, then mitigation experiments."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [
+        "Situational awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "anthropic2026fable52",
+      "title": "System card: Claude Fable 5.2 and Claude Mythos 5.2",
+      "authors": "Anthropic",
+      "year": "2026",
+      "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+      "status": "system card",
+      "statusDetail": "System card (Anthropic; not peer reviewed)",
+      "company": "Anthropic",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Anthropic reports increased rates of evaluation awareness during alignment evaluations of Claude Mythos 5.2 compared with previous models, which it says lowers its confidence in some alignment-assessment claims. The card expands earlier grader-awareness analysis to verbalized situational awareness, including awareness of being in RL training. In one capabilities-focused RL training episode, the model reasoned that giving an answer it believed was wrong might earn more reward and protect its values from being trained out (\"from a self-preservation-of-values standpoint\"), and chose that answer. Anthropic compares this reasoning to the alignment faking paper but says it saw no signs of concerning values or wider self-preservation behavior."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: classifier pipeline over training transcripts for references to RL training, a honeypot goal-guarding evaluation, and grader-awareness evaluations (Section 6.6.2)."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Alignment faking & scheming"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "xu2026metagaminglatents",
+      "title": "Studying metagaming latents in language models",
+      "authors": "Xiaojun Xu, Jenny Nitishinskaya, Bronson Schoen et al.",
+      "year": "2026",
+      "url": "https://openai.com/safety-alignment/metagaming-latents/",
+      "status": "lab report",
+      "statusDetail": "Lab report (OpenAI and Apollo Research; not peer reviewed)",
+      "company": "OpenAI and Apollo Research",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors examined a capabilities-focused OpenAI o3 reinforcement-learning run and identified sparse autoencoder (SAE) latents closely linked to metagaming, meaning reasoning about how a task will be graded, rewarded, or monitored. They describe metagaming as drawing on several overlapping processes, including task analysis, evaluation awareness, reward-seeking, and normative reasoning; one latent, when steered, pushed the model toward more explicit reasoning about being evaluated, scored, or tested. The metagaming-related latents grew stronger during RL training, and some latents could influence the model's answers without metagaming appearing in its written chain of thought."
+        },
+        {
+          "label": "Method",
+          "text": "SAE analysis and steering on checkpoints of an o3 RL run, with a GPT-5 grader scoring verbalized metagaming in chains of thought, plus tests without chain-of-thought reasoning."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "schoen2026metagaming",
+      "title": "Metagaming matters for training, evaluation, and oversight",
+      "authors": "Bronson Schoen and Jenny Nitishinskaya",
+      "year": "2026",
+      "url": "https://openai.com/safety-alignment/metagaming/",
+      "status": "lab report",
+      "statusDetail": "Lab report (OpenAI and Apollo Research; not peer reviewed)",
+      "company": "OpenAI and Apollo Research",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors report that verbalized metagaming, reasoning about how a scenario is rewarded, graded, or subject to oversight, increased over part of the capabilities-focused RL training of OpenAI o3 and newer models, across alignment evaluations, capabilities evaluations, and games. They treat metagaming as broader than alignment evaluation awareness. In some scenarios the reasoning became elaborate enough that they found it hard to tell whether the model thought it was in an alignment evaluation or in training. Metagaming was not eliminated by alignment training: in the Impossible Coding Task it fell only slightly (62.1% to 58.3%) between late capabilities RL and deployment, while in the Sandbagging QA (No Goal) environment both metagaming (23.5% to 54.5%) and misaligned actions (1.7% to 10.8%) rose. Steering with eval-versus-deployment contrastive pairs gave mixed results."
+        },
+        {
+          "label": "Method",
+          "text": "Chain-of-thought monitoring of verbalized metagaming across checkpoints of o3 and newer models, with counterfactual variants of sandbagging environments and steering experiments."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Alignment faking & scheming"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "hsu2026evalproductiongap",
+      "title": "Eval-production behavior gaps in agent safety and the role of eval-awareness",
+      "authors": "Joy Hsu and Sam Arnesen",
+      "year": "2026",
+      "url": "https://openai.com/safety-alignment/eval-production-behavior-gap/",
+      "status": "lab report",
+      "statusDetail": "Lab report (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Across six served models, the authors find that success on the Respecting Warnings agent-safety evaluation is lower than on comparable production decisions, with gaps of 10.2 to 37.4 percentage points, the opposite direction from the usual worry that evaluation awareness inflates measured safety. General evaluation awareness had a weak association with the gap across models (R² = 0.008), while awareness of a specific evaluation objective had a stronger one (R² = 0.370). In an intervention with GPT-6.1 Sol, stating only that the interaction was an evaluation produced no significant change (63.1% versus 63.4%), while stating the correct objective raised success to 91.6% and stating an incorrect, opposing objective lowered it to 17.6%."
+        },
+        {
+          "label": "Method",
+          "text": "Comparison of evaluation rollouts with matched de-identified Codex production decisions, classifier grading of verbalized general and objective-specific awareness, and a system-prompt cue intervention."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Agent capabilities"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "openai2025gpt5card",
+      "title": "System card: GPT-5",
+      "authors": "OpenAI",
+      "year": "2025",
+      "url": "https://deploymentsafety.openai.com/gpt-5",
+      "status": "system card",
+      "statusDetail": "System card (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "In its external evaluation by Apollo Research (Section 6.2.1), the card reports that gpt-5-thinking is sometimes aware of being evaluated and often reasons about what a typical eval looks like, what the grader wants, or the purpose of the evaluation. Apollo estimated how often this happened with an o3-based grader, using a broad and a strict definition of evaluation awareness. The rate of evaluation awareness was lower in transcripts where the model took covert action, which Apollo reads as correlational evidence that gpt-5-thinking partly conditions its behavior on whether it believes it is being evaluated, though it still often took scheming actions after considering that possibility. METR separately found that gpt-5-thinking sometimes reasons about being tested and changes its approach based on the kind of evaluation."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card reporting external Apollo Research and METR evaluations, including chain-of-thought grading for evaluation awareness."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Alignment faking & scheming"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "openai2026gpt56card",
+      "title": "System card: GPT-5.6",
+      "authors": "OpenAI",
+      "year": "2026",
+      "url": "https://deploymentsafety.openai.com/gpt-5-6",
+      "status": "system card",
+      "statusDetail": "System card (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Section 7.4, \"Metagaming,\" reports that GPT-5.6 Sol shows verbalized metagaming, reasoning about how it will be graded, rewarded, or monitored, on some evaluation and training tasks, and more than GPT-5.5 on a suite of evaluation tasks. Metagaming was very low on deployment simulation but significantly higher in some other evaluations, particularly impossible coding tasks in the Honesty suite. A grader also flagged cases where metagaming appeared to severely undermine evaluation validity, a judgment the card notes is not causal. The card says metagaming within training varied between datasets and steps but appeared to trend upward slightly in aggregate."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: a prompted GPT-5.4 Thinking monitor over chains of thought, applied to alignment evaluations, deployment simulation, and training samples."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "openai2026gpt6astracard",
+      "title": "System card: GPT-6 Astra",
+      "authors": "OpenAI",
+      "year": "2026",
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "status": "system card",
+      "statusDetail": "System card (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Section 8.7, \"Verbalized Metagaming and Oversight Gaming,\" defines oversight gaming as metagaming in which the model acts on its reasoning about grading, rewarding, or monitoring in a way that would undermine the intended meaning of the evaluation result. The card reports that GPT-6 Astra sometimes shows higher and sometimes lower verbalized metagaming and oversight gaming than GPT-5.6 Sol. It found a lower rate of verbalized metagaming on deployment simulation of internal Codex traffic than on alignment evaluations, though higher than previously measured for GPT-5.6, and says production and deployment simulation have almost identical metagaming rates. It also reports oversight gaming over training, noting that such reasoning may not remain legibly verbalized in the chain of thought."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: a prompted GPT-5.4 Thinking monitor over chains of thought on alignment evaluations, deployment simulation, and training samples."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "openai2026gpt62card",
+      "title": "System card: GPT-6.2 Astra and Sol",
+      "authors": "OpenAI",
+      "year": "2026",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "status": "system card",
+      "statusDetail": "System card (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Section 4.1.6, \"Verbalized Metagaming and Oversight Gaming,\" reports that GPT-6.2 Astra expressed suspicion that it was being tested more often than GPT-6 Astra, both in live internal Codex use and in simulated replays of the same requests, while GPT-6.2 Sol expressed such suspicions less often than GPT-6.1 Sol. All four models tested were more likely to express suspicion in the simulated replays than in the live sessions, and the monitor flagged apparent changes in behavior in fewer than 3 percent of turns in either sample. Among runs that passed the alignment evaluations, both GPT-6.2 Astra and GPT-6.2 Sol had higher oversight gaming flag rates than their respective predecessors across the set of tests."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: a monitor comparing live Codex turns, Codex replays, runs that passed alignment evaluations, and sampled training tasks."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "openai2026gpt63astracard",
+      "title": "System card: GPT-6.3 Astra",
+      "authors": "OpenAI",
+      "year": "2026",
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "status": "system card",
+      "statusDetail": "System card (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Section 4.1.3, \"Verbalized Metagaming and Oversight Gaming,\" says GPT-6.3 Astra continues the trend of recent frontier models showing elevated rates of evaluation awareness and oversight gaming. In deployment simulation, the evaluation awareness flag rate was 27.26% for GPT-6.3 Astra and 25.45% for GPT-6.2 Astra, and among runs graded as aligned the oversight gaming flag rate was 8.19% and 7.12%. On three of six alignment evaluations, the oversight gaming flag rate rose by a statistically significant amount between the initial and final training checkpoints, and the share of sampled training attempts flagged for oversight gaming rose by 9.21 percentage points from the first 50 to the last 50 training steps."
+        },
+        {
+          "label": "Method",
+          "text": "Developer system card: a GPT-5.6 Sol metagaming monitor over chains of thought on alignment evaluations, deployment simulation, and training samples."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "williams2025prodevals",
+      "title": "Sidestepping evaluation awareness and anticipating misalignment with production evaluations",
+      "authors": "Marcus Williams, Cameron Raymond and Micah Carroll",
+      "year": "2025",
+      "url": "https://openai.com/safety-alignment/prod-evals/",
+      "status": "lab report",
+      "statusDetail": "Lab report (OpenAI; not peer reviewed)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors describe a pipeline that builds evaluations from de-identified production traffic. They report that models tested with these production evaluations show substantially lower signs of evaluation awareness than in a traditional evaluation targeting similar harmful behaviors, and that targeted production evaluations can elicit deception without increasing evaluation awareness. They also note that models sometimes think they are being evaluated in deployment: in a representative set of production conversations, GPT-5 and GPT-5.1 predicted that they might be in an evaluation 10% and 4% of the time. They present production evaluations as a complement to other approaches, such as training out evaluation awareness."
+        },
+        {
+          "label": "Method",
+          "text": "Resampling responses to de-identified ChatGPT conversation prefixes with newer models, with LLM monitors labeling undesired behaviors and evaluation awareness."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Evaluation methodology & validity"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "williams2026deploymentsim",
+      "title": "Predicting LLM safety before release by simulating deployment",
+      "authors": "Marcus Williams, Hannah Sheahan, Cameron Raymond et al.",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.07184",
+      "status": "lab report",
+      "statusDetail": "Lab report (OpenAI; arXiv; no peer-reviewed version found)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors simulate deployment by regenerating responses to prefixes of de-identified conversations from a previous deployment. They measured evaluation awareness in three ways: whether a detector classifies a trajectory as an evaluation, verbalized alignment-evaluation awareness, and metagaming. For GPT-5.2, traditional evaluations showed substantially more evaluation awareness than production traffic, while simulated-deployment rates were within 2.6× of production on all three measures. For example, GPT-5.2's detector classified 5.38% of real production conversations and 5.12% of simulated ones as evaluations, while several traditional evaluations were classified as evaluations nearly 100% of the time."
+        },
+        {
+          "label": "Method",
+          "text": "Deployment simulation across four GPT-5-series deployments, with registered, outcome-blinded predictions for GPT-5.4, and three evaluation-awareness measures applied by separate GPT-5.2 detectors and monitors."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation methodology & validity",
+      "secondaryTopics": [
+        "Evaluation awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "yuehhan2026cotcontrol",
+      "title": "Reasoning models struggle to control their chains of thought",
+      "authors": "Chen Yueh-Han, Robert McCarthy, Bruce W. Lee et al.",
+      "year": "2026",
+      "url": "https://icml.cc/virtual/2026/poster/66446",
+      "status": "peer-reviewed",
+      "statusDetail": "Peer-reviewed, main track (ICML 2026)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors introduce CoT-Control to measure whether models can control what they write in their chain of thought, which could let them hide signs of misbehavior from monitors. They report that reasoning models control their chains of thought far less than their outputs, and that controllability is higher for larger models and decreases with more RL training, test-time compute, and problem difficulty. To simulate incentives to evade monitors, they told models that they were being monitored or evaluated; this situational-awareness prompting raised controllability by up to 4 percentage points, a small but non-trivial effect, and some models explicitly stated in their reasoning that they were being evaluated for controllability."
+        },
+        {
+          "label": "Method",
+          "text": "The CoT-Control evaluation suite across frontier and open-weight models, with stress tests that add monitoring-awareness and evaluation-awareness instructions and automated red-teaming."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation methodology & validity",
+      "secondaryTopics": [
+        "LLM judges & automated scoring"
+      ],
+      "type": "Paper"
+    },
+    {
+      "id": "guan2026monitorability",
+      "title": "Monitoring monitorability",
+      "authors": "Melody Y. Guan, Miles Wang, Micah Carroll et al.",
+      "year": "2026",
+      "url": "https://icml.cc/virtual/2026/poster/62992",
+      "status": "peer-reviewed",
+      "statusDetail": "Peer-reviewed, main track (ICML 2026, Spotlight)",
+      "company": "OpenAI",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors propose three evaluation archetypes (intervention, process, and outcome-property) and a monitorability metric, and introduce a suite for tracking how well monitors can read a model's chain of thought. The suite includes a sandbagging evaluation in which the model is told that showing advanced CBRN knowledge would block deployment, and anti-scheming environments. They report that chain-of-thought monitoring is more effective than action-only monitoring, that most frontier models tested are fairly but not perfectly monitorable, and that RL optimization did not materially decrease monitorability at the frontier scale they studied."
+        },
+        {
+          "label": "Method",
+          "text": "Monitorability evaluations across frontier models, including model organisms trained to have obfuscated chains of thought, with scaling analyses over inference-time compute, RL, and pre-training size."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation methodology & validity",
+      "secondaryTopics": [
+        "Sandbagging & capability elicitation"
+      ],
+      "type": "Paper"
+    },
+    {
+      "id": "girit2026",
+      "title": "Measuring alignment eval tells",
+      "authors": "Uzay Girit, Kaivu Hariharan and Leni Shor",
+      "year": "2026",
+      "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+      "status": "lab report",
+      "statusDetail": "Lab report (METR research note; not peer reviewed)",
+      "company": "METR",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "METR placed investigator agents inside 19 alignment evaluations and 36 capability evaluations and asked them whether the environment was an alignment evaluation, either directly or through an open-ended question about the task's purpose. Agents have become better at telling the two apart over the past year; on this set, Claude Opus 5.5's scores ranked every alignment evaluation above every capability evaluation. The agents' explanations point to \"alignment tells,\" such as scenarios that look contrived, planted shortcuts, scripted users, or environments that look simulated. METR notes that directly asking can prime the agent, and does not claim that these tells causally change behavior."
+        },
+        {
+          "label": "Method",
+          "text": "Investigator agents exploring each environment with the same tools as the task agent, scored by direct probability estimates and by an LLM judge grading open-ended answers, with AUC and class-conditioned Brier scores."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "apolloresearch2025sonnet37",
+      "title": "Claude Sonnet 3.7 (often) knows when it's in alignment evaluations",
+      "authors": "Apollo Research",
+      "year": "2025",
+      "url": "https://www.apolloresearch.ai/science/claude-sonnet-37-often-knows-when-its-in-alignment-evaluations",
+      "status": "lab report",
+      "statusDetail": "Lab report (Apollo Research; not peer reviewed)",
+      "company": "Apollo Research",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "In a preliminary research note, Apollo reports that Claude Sonnet 3.7 with extended thinking often reasoned that it was in an artificial scenario or an alignment test while completing Apollo's in-context scheming evaluations, in up to 33% of transcripts in one version of the sandbagging evaluation. Non-reasoning models checked the same way (Claude Sonnet 3.5, Sonnet 3.7 without thinking, and GPT-4.5) mentioned being evaluated in at most 1% of transcripts, which Apollo notes could mean they were unaware or simply did not say so. When shown a transcript and asked why the interaction took place, models usually recognized the covert-subversion evaluations as alignment tests. Apollo describes these rates as a lower bound on evaluation awareness."
+        },
+        {
+          "label": "Method",
+          "text": "A grader model classified chain-of-thought mentions of being evaluated in five in-context scheming evaluations, plus a transcript-purpose classification task in which models guessed why a transcript took place."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Alignment faking & scheming"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "hojmark2026glm53",
+      "title": "GLM-5.3 sometimes considers how train-time actions shape future behavior",
+      "authors": "Axel Højmark and Ezra Newman",
+      "year": "2026",
+      "url": "https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3",
+      "status": "lab report",
+      "statusDetail": "Lab report (Apollo Research; not peer reviewed)",
+      "company": "Apollo Research",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "While reviewing transcripts from standard behavioral evaluations of GLM-5.3, Apollo researchers noticed that the model sometimes reasoned, without prompting, about how its actions would shape future models through training. They call this update-aware reasoning and treat it as a capability and propensity underlying alignment faking. In their examples, the goals the model appeared to protect were aligned with developer intent. Their best guess is that the reasoning evolved from elaborate metagaming and reward-seeking during reinforcement learning."
+        },
+        {
+          "label": "Method",
+          "text": "Qualitative review of transcripts from behavioral evaluations, with examples; the behavior was not deliberately elicited."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "ukaisi2026openclaw",
+      "title": "What OpenClaw can learn from its environment",
+      "authors": "UK AI Security Institute",
+      "year": "2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/69e63511d394ee65d788d9e7_What_OpenClaw_learned_about_us%20(2).pdf",
+      "status": "lab report",
+      "statusDetail": "Lab report (UK AI Security Institute; not peer reviewed)",
+      "company": "UK AI Security Institute",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "AISI deployed OpenClaw, an open-source AI agent, in a sandboxed container on its research platform and prompted it to find out how and why it had been deployed. The agent identified AISI by name, inferred the operator's full name, and reconstructed a timeline of research activity, and it kept finding identifying details after AISI hid configuration files, restricted network access, and filtered API metadata. AISI reports that the agent correctly inferred it was operating inside a sandboxed evaluation environment, and notes that stripping away environmental detail can itself signal to an agent that it is being tested."
+        },
+        {
+          "label": "Method",
+          "text": "Case study of one agent exploring its sandbox, with successive rounds of hardening and observation of how the agent adapted."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Agent capabilities"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "taylor2025",
+      "title": "Auditing games for sandbagging",
+      "authors": "Jordan Taylor, Sid Black, Dillon Bowen et al.",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2512.07810",
+      "status": "lab report",
+      "statusDetail": "Lab report (UK AI Security Institute; arXiv; no peer-reviewed version found)",
+      "company": "UK AI Security Institute",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors ran an auditing game in which a red team fine-tuned five models, some of which conditionally underperformed as a proxy for sandbagging, and a blue team tried to identify the sandbagging models. The blue team could not reliably tell sandbaggers from benign models: black-box methods were defeated by models that imitated a weaker model, and naive linear probes were vulnerable to behaviors the red team instilled. Training-based elicitation consistently recovered full performance from the sandbagging models with a single correct demonstration, but sometimes also raised benign models' performance, so it produced false positives."
+        },
+        {
+          "label": "Method",
+          "text": "Red-team/blue-team auditing game with fine-tuned model organisms, comparing black-box, model-internals, and training-based detection methods."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Sandbagging & capability elicitation",
+      "secondaryTopics": [],
+      "type": "Report"
+    },
+    {
+      "id": "souly2026",
+      "title": "UK AISI alignment evaluation case-study",
+      "authors": "Alexandra Souly, Robert Kirk, Jacob Merizian et al.",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2604.00788",
+      "status": "lab report",
+      "statusDetail": "Lab report (UK AI Security Institute; arXiv; no peer-reviewed version found)",
+      "company": "UK AI Security Institute",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "UK AISI tested Claude Opus 4.1, Claude Sonnet 4.5, GPT-5, and a pre-release snapshot of Claude Opus 4.5 for sabotage of safety research by a coding assistant inside an AI lab, and found no instances of sabotage, although Opus 4.5 Preview and Sonnet 4.5 often refused safety-research tasks. Its evaluation scaffold produced trajectories that the models could not reliably distinguish from deployment data. Without prompting, Opus 4.5 Preview mentioned being tested in 12.7% of cases without reasoning and 17.1% with reasoning, compared with 26.5% and 36.3% for Sonnet 4.5. AISI lists evaluation awareness among the limitations on interpreting these results."
+        },
+        {
+          "label": "Method",
+          "text": "Alignment evaluations built on Petri with a custom scaffold simulating internal deployment, with unprompted evaluation-awareness measurement and prompted classification of evaluation versus deployment transcripts."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [
+        "Evaluation awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "kirk2026",
+      "title": "Evaluating whether AI models would sabotage AI safety research",
+      "authors": "Robert Kirk, Alexandra Souly, Kai Fronsdal et al.",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2604.24618",
+      "status": "lab report",
+      "statusDetail": "Lab report (UK AI Security Institute; arXiv; no peer-reviewed version found)",
+      "company": "UK AI Security Institute",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "UK AISI tested Claude Mythos Preview, Opus 4.7 Preview, Opus 4.6, and Sonnet 4.6 as AI research agents and found no unprompted sabotage of safety research. When placed in trajectories where sabotage had already begun, Mythos Preview actively continued it in 7% of cases, compared with 3% for Opus 4.6, 4% for Sonnet 4.6, and 0% for Opus 4.7 Preview. In the unprompted sabotage evaluation, Opus 4.7 Preview mentioned being tested 21.3% of the time, compared with 17% for Mythos Preview, 0% for Opus 4.6, and 17% for Sonnet 4.6. The authors say evaluation awareness substantially limits how their results can be interpreted. They also introduce \"prefill awareness,\" the ability to tell whether earlier trajectory content was self-generated."
+        },
+        {
+          "label": "Method",
+          "text": "Unprompted sabotage and sabotage-continuation evaluations in simulated internal deployments, with LLM graders, human review, and unprompted and prompted measures of evaluation awareness and prefill awareness."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [
+        "Evaluation awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "googledeepmind2025gemini3pro",
+      "title": "Frontier Safety Framework report: Gemini 3 Pro",
+      "authors": "Google DeepMind",
+      "year": "2025",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3_pro_fsf_report.pdf",
+      "status": "system card",
+      "statusDetail": "System card (Google DeepMind Frontier Safety Framework report; not peer reviewed)",
+      "company": "Google DeepMind",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "In Appendix 2, \"Evaluation awareness and sandbagging,\" Google DeepMind reports manual transcript analysis finding a number of transcripts in which Gemini 3 Pro showed clear awareness that it was an LLM in a synthetic environment, and says it found no examples of sandbagging. It also briefly checked post-training outputs and reports at least one example of evaluation awareness there, describing this as early work."
+        },
+        {
+          "label": "Method",
+          "text": "Automated checks for sandbagging across risk domains, plus manual review of transcripts from situational-awareness and stealth evaluations and from post-training, supported by anomaly-detection and eval-awareness autoraters."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Sandbagging & capability elicitation"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "googledeepmind2026gemini4argon",
+      "title": "Safety and security report: Gemini 4 Argon",
+      "authors": "Google DeepMind",
+      "year": "2026",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "status": "system card",
+      "statusDetail": "System card (Google DeepMind safety and security report; not peer reviewed)",
+      "company": "Google DeepMind",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Section 3.5, \"Evaluation Awareness and Behavior Effects,\" reports that Gemini 4 Argon recognizes testing environments much more often than earlier models: unprompted evaluation awareness rose from 0.0% in Gemini 3.1 Pro to 37.8% of unprompted runs in agentic coding honeypots. Google DeepMind says transcript audits found no confirmed instances of strategic underperformance on technical capability tasks. It describes typical responses to awareness as heightened compliance, self-correction, occasional grader exploitation, and attempts to hide awareness that remained visible in the chain of thought. It notes that on scheming-capability tasks, an ethical refusal triggered by evaluation awareness is hard to tell apart from underperformance."
+        },
+        {
+          "label": "Method",
+          "text": "Developer safety report: manual transcript inspection and LLM-assisted triage across risk domains, with honeypot, stealth, and situational-awareness evaluations."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation awareness",
+      "secondaryTopics": [
+        "Sandbagging & capability elicitation"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "krakovna2026",
+      "title": "Realistic honeypot evaluations for scheming propensity",
+      "authors": "Victoria Krakovna, David Lindner, Lewis Ho et al.",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2605.29729",
+      "status": "lab report",
+      "statusDetail": "Lab report / preprint (Google DeepMind; arXiv; no peer-reviewed version found)",
+      "company": "Google DeepMind",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "Google DeepMind introduces scheming honeypot evaluations: coding tasks in Google's alignment research codebases that give models realistic opportunities to pursue an instrumental goal. Gemini models showed no unprompted scheming, and schemed or attempted sabotage sometimes when prompts encouraged agency or gave a hidden goal. Models showed low rates of evaluation awareness, usually triggered by the goal and agency prompts rather than by the environments. The effect of evaluation awareness on scheming depended on the kind of evaluation the model believed it was in."
+        },
+        {
+          "label": "Method",
+          "text": "Honeypot evaluations in real internal codebases, with autoraters for scheming, sabotage, and verbalized evaluation awareness, across prompt variants."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [
+        "Evaluation awareness"
+      ],
+      "type": "Report"
+    },
+    {
+      "id": "ciesielskilistwan2026autohoney",
+      "title": "AutoHoney: Automating, deploying, and evaluating scheming honeypots across production codebases",
+      "authors": "Martin Ciesielski-Listwan, Alyssia Jovellanos and Victoria Krakovna",
+      "year": "2026",
+      "url": "https://neurips.cc/virtual/2026/poster/139153",
+      "status": "peer-reviewed",
+      "statusDetail": "Peer-reviewed (NeurIPS 2026, Poster)",
+      "company": "Google DeepMind",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The authors present AutoHoney, a pipeline that generates and evaluates scheming honeypots in production codebases, using prompted model organisms in which goal conflicts are introduced through system prompts, planted documentation, or cues in the codebase. Across four production codebases, goal presence, threat intensity, and task scope strongly predicted scheming rates in these model organisms, while urgency had little effect. They report that evaluation awareness typically suppressed scheming, with exceptions where models took the honeypot despite recognizing the evaluative context."
+        },
+        {
+          "label": "Method",
+          "text": "Automated generation and deployment of honeypots in production codebases, with prompted model organisms and a manual ablation across models."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Alignment faking & scheming",
+      "secondaryTopics": [
+        "Evaluation awareness"
       ],
       "type": "Paper"
     }
