@@ -152,7 +152,7 @@ const AboutPage = (): React.ReactElement => {
             <p className="text-gray-600">2026</p>
           </div>
           <div>
-            <p className="font-semibold">Facebook Emerging Scholar Fellowship</p>
+            <p className="font-semibold">Meta Research Fellow</p>
             <p className="text-gray-600">2019</p>
           </div>
           <div>
