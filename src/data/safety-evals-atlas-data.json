@@ -3144,6 +3144,32 @@
         "Evaluation awareness"
       ],
       "type": "Paper"
+    },
+    {
+      "id": "internationalnetwork2026consensus",
+      "title": "International consensus and open questions in AI evaluations",
+      "authors": "International Network for Advanced AI Measurement, Evaluation and Science",
+      "year": "2026",
+      "url": "https://www.aisi.gov.uk/blog/international-ai-network-consensus-and-open-questions",
+      "status": "lab report",
+      "statusDetail": "Lab report (UK AISI blog post, for the International Network for Advanced AI Measurement, Evaluation and Science; not peer reviewed)",
+      "company": "UK AI Security Institute",
+      "card": [
+        {
+          "label": "Finding",
+          "text": "The post summarizes the Network's technical workshops held alongside NeurIPS 2025 in San Diego. Network members highlighted areas of consensus on evaluation best practice: evaluations need clear objectives; transparency and reproducibility, supported by report templates; matching elicitation to the type of evaluation; embedding quality assurance such as transcript analysis; reporting each evaluation separately; headline findings legible to non-specialists; strengthening validity, with uncertainty estimates for statistical validity and realistic scaffolding for external validity; and considering performance and reliability across languages and cultural contexts, because safeguards may work differently depending on where and how a system is used, which may require multilingual and multicultural evaluations. Open questions include whether evaluations should use risk models, how to prioritize with limited resources, what information to share and what to withhold, how flexible report templates should be, and how to evaluate AI systems rather than models."
+        },
+        {
+          "label": "Method",
+          "text": "Summary of discussions at the Network's workshops and exchanges with researchers and industry; the Network brings together Australia, Canada, the European Union, France, Japan, Kenya, the Republic of Korea, Singapore, the United Kingdom, and the United States."
+        }
+      ],
+      "dateAdded": "2026-12-15",
+      "topic": "Evaluation methodology & validity",
+      "secondaryTopics": [
+        "Multilingual safety"
+      ],
+      "type": "Report"
     }
   ]
 }
