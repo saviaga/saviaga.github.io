@@ -1,4 +1,4 @@
-type Slug = 'home' | 'about' | 'projects' | 'publications' | 'safety-evals-atlas' | 'contact' | 'ai-evaluation' | 'clawbotcito';
+type Slug = 'home' | 'about' | 'publications' | 'safety-evals-atlas' | 'contact' | 'ai-evaluation' | 'clawbotcito';
 
 export type Route = {
   path: string;
@@ -17,10 +17,6 @@ export const routes: Routes = {
   about: {
     path: '/about',
     name: 'About',
-  },
-  projects: {
-    path: '/projects',
-    name: 'Projects',
   },
   publications: {
     path: '/publications',

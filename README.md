@@ -94,7 +94,7 @@ This command will:
 src/
 ├── components/     # React components
 ├── constants/      # Site configuration
-├── data/          # Profile, publications, projects data
+├── data/          # Profile, publications data
 ├── images/        # Images and assets
 ├── pages/         # Page components (About, Publications, Contact)
 ├── posts/         # Blog posts (MDX format)
