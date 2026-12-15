@@ -4,19 +4,9 @@ import type { Link } from '../../types/Link';
 import { routes } from '../../constants/routes';
 
 const Greeting = (): React.ReactElement => {
-  const projectsLink: Link = {
-    url: `${routes.projects.path}/`,
-  };
-
   const publicationsLink: Link = {
     url: `${routes.publications.path}/`,
   };
-
-  const projectsLinkElement = (
-    <span className="inline-block">
-      <HyperLink link={projectsLink} className="underline underline-offset-2">projects</HyperLink>
-    </span>
-  );
 
   const publicationsLinkElement = (
     <span className="inline-block">
